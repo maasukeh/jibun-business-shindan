@@ -1,0 +1,32 @@
+{
+  "name": "jibun-business-shindan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "自分ビジネス成長ステージ診断（株式会社日商平野）",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:db": "sh tests/db/run.sh",
+    "test:integration": "sh tests/db/run.sh && tsx --test tests/integration/api.test.ts && tsx --test tests/integration/admin.test.ts && tsx --test tests/integration/trials.test.ts",
+    "seed:generate": "tsx scripts/generate-seed.ts"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "next": "^16.0.10",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
