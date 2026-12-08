@@ -202,7 +202,6 @@ function Demo() {
           <div>
             <h1>初級編インストラクター</h1>
             <p>プロフィールを比べて、あなたに合うインストラクターを選び、体験会にお申し込みください。</p>
-            <div className="card card-soft">受講料は<strong>半年間の受講料総額</strong>です（月額ではありません）。新米インストラクター：66,000円／先輩インストラクター：88,000円</div>
             <p className="notice">2名とも表示確認用のサンプルです（実在の講師ではありません）。本番では管理画面で登録したインストラクターが表示されます。</p>
             <InstructorList randomOrder={false} instructors={ins} />
             <p style={{ marginTop: 24 }}><a href="/">← 診断に戻る</a></p>

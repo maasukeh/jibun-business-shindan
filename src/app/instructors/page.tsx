@@ -24,9 +24,6 @@ export default async function InstructorsPage() {
       <p>
         やさしい自分ビジネスの教習所 初級編を担当するインストラクターです。プロフィールを比べて、あなたに合うインストラクターを選び、体験会にお申し込みください。
       </p>
-      <div className="card card-soft small">
-        受講料は<strong>半年間の受講料総額</strong>です（月額ではありません）。新米インストラクター：66,000円／先輩インストラクター：88,000円
-      </div>
       {instructors.length > 0 ? (
         <InstructorList instructors={instructors} randomOrder={random} />
       ) : (
