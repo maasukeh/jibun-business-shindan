@@ -8,7 +8,7 @@ const FIELDS: FieldSpec[] = [
   { name: "description", label: "説明", type: "textarea", maxLength: 2000 },
   { name: "point_a", label: "A地点（受講前の状態）", type: "textarea", maxLength: 500 },
   { name: "point_b", label: "B地点（受講後に目指す状態）", type: "textarea", maxLength: 500 },
-  { name: "fee_text", label: "受講料", type: "text", maxLength: 300, hint: "未確定の場合は空欄にしてください（空欄なら表示しません）。月額・総額の別を必ず明記してください。", wide: true },
+  { name: "fee_text", label: "受講料", type: "text", maxLength: 300, hint: "管理用のメモです。公開画面（診断結果など）には表示されません。", wide: true },
   { name: "owner_name", label: "担当者", type: "text", maxLength: 100 },
   { name: "sort_order", label: "表示順（小さいほど上）", type: "number" },
   { name: "recommend_stages", label: "おすすめ講座として表示するステージ", type: "stages" },

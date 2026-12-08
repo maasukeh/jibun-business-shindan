@@ -10,6 +10,7 @@ const ITEMS: [string, string, Role[]][] = [
   ["/admin/trials", "体験会・申込者", ["owner", "editor", "instructor"]],
   ["/admin/my-profile", "わたしのプロフィール", ["instructor"]],
   ["/admin/diagnosis", "診断の質問・判定", ["owner", "editor"]],
+  ["/admin/test", "診断テスト", ["owner", "editor"]],
   ["/admin/courses", "講座", ["owner", "editor"]],
   ["/admin/instructors", "インストラクター", ["owner", "editor"]],
   ["/admin/data", "診断データ", ["owner", "editor"]],

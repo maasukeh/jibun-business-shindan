@@ -7,7 +7,7 @@ import { RecordManager } from "./RecordManager";
 const FIELDS: FieldSpec[] = [
   { name: "name", label: "インストラクター名", type: "text", required: true, maxLength: 60 },
   { name: "tier", label: "区分", type: "select", options: [["new", TIER_LABEL.new], ["senior", TIER_LABEL.senior]] },
-  { name: "fee_total", label: "半年間の受講料総額（円）", type: "number", hint: "新米 66,000円／先輩 88,000円。区分を変えると自動入力されます。月額ではなく半年間の総額です。" },
+  { name: "fee_total", label: "半年間の受講料総額（円）", type: "number", hint: "管理用の記録です（新米 66,000円／先輩 88,000円が自動入力されます）。公開画面には表示されません。" },
   { name: "photo_url", label: "プロフィール写真", type: "image", wide: true },
   { name: "bio", label: "自己紹介", type: "textarea", maxLength: 2000 },
   { name: "specialties", label: "得意分野", type: "text", maxLength: 300 },

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ClosedNotice, PublicShell } from "@/components/PublicShell";
 import { Sprout } from "@/components/Sprout";
 import { getPublicInstructor, getSettings } from "@/lib/server/data";
-import { TIER_DEFAULT_FEE, TIER_LABEL } from "@/lib/types";
+import { TIER_LABEL } from "@/lib/types";
 import { FORMAT_LABEL, formatEventTime } from "@/lib/trials";
 
 export default async function InstructorProfile({ params }: { params: Promise<{ id: string }> }) {
@@ -32,10 +32,6 @@ export default async function InstructorProfile({ params }: { params: Promise<{ 
           </div>
         </div>
         <dl className="dl">
-          <dt>受講料</dt>
-          <dd>
-            半年間の受講料総額 <strong>{(i.fee_total ?? TIER_DEFAULT_FEE[i.tier]).toLocaleString("ja-JP")}円</strong>
-          </dd>
           {i.specialties && (<><dt>得意分野</dt><dd>{i.specialties}</dd></>)}
           {i.area && (<><dt>活動地域</dt><dd>{i.area}</dd></>)}
           <dt>オンライン</dt>
@@ -60,7 +56,6 @@ export default async function InstructorProfile({ params }: { params: Promise<{ 
                   {e.title}／{FORMAT_LABEL[e.format]}
                   {e.venue ? `／${e.venue}` : ""}
                 </p>
-                {e.fee_text && <p className="small" style={{ margin: 0 }}>参加費：{e.fee_text}</p>}
                 {e.note && <p className="small prose" style={{ margin: "4px 0 0" }}>{e.note}</p>}
                 <div style={{ marginTop: 10 }}>
                   {e.seats_left > 0 ? (

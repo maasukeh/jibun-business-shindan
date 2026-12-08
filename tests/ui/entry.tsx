@@ -7,6 +7,9 @@ import type { PublicCourse } from "../../src/lib/types";
 import { DiagnosisEditor } from "../../src/components/admin/DiagnosisEditor";
 import { CoursesAdmin } from "../../src/components/admin/CoursesAdmin";
 import { HBarList, TrendChart } from "../../src/components/admin/Charts";
+import { DiagnosisTestRunner } from "../../src/components/admin/DiagnosisTestRunner";
+import { PreviewResult } from "../../src/components/admin/PreviewResult";
+import { SAMPLES, decodeAnswers, fitAnswers } from "../../src/lib/diagnosis/testSuite";
 
 const calls: { path: string; body: unknown }[] = JSON.parse(sessionStorage.getItem("__calls") || "[]");
 (window as any).__calls = calls;
@@ -38,7 +41,26 @@ const courses: PublicCourse[] = [
 
 const page = new URLSearchParams(location.search).get("page");
 const root = createRoot(document.getElementById("root")!);
-if (page === "admin-diagnosis") {
+const previewSettings = {
+  app_title: "自分ビジネス成長ステージ診断", catch_copy: "", sub_copy: "",
+  operator_name: null, operator_title: null, operator_profile: null, operator_photo_url: null,
+  has_line: true, has_booking: true, has_contact: false,
+};
+const money = new URLSearchParams(location.search).get("money") === "1" || sessionStorage.getItem("money") === "1";
+if (money) sessionStorage.setItem("money", "1");
+const testCourses = courses.map((c, i) => (i === 0 ? { ...c, has_detail: false, links_to_instructors: true, description: money ? "受講料 66,000円" : c.description } : c));
+if (location.pathname === "/admin/preview") {
+  const sp = new URLSearchParams(location.search);
+  const sample = SAMPLES.find((x) => x.id === sp.get("sample")) ?? SAMPLES[0];
+  const cfg = (window as any).__cfg ?? DEFAULT_CONFIG;
+  const { answers } = fitAnswers(cfg, sp.get("a") ? decodeAnswers(sp.get("a")) : sample.answers);
+  root.render(<PreviewResult config={cfg} answers={answers} courses={testCourses} settings={previewSettings} label={sample.title} />);
+} else if (page === "admin-test") {
+  document.body.classList.add("admin");
+  root.render(
+    <DiagnosisTestRunner config={DEFAULT_CONFIG} versionLabel="公開中（v1）" version="published" hasDraft courses={testCourses} publishedInstructors={2} />,
+  );
+} else if (page === "admin-diagnosis") {
   document.body.classList.add("admin");
   root.render(
     <DiagnosisEditor

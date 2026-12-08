@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { PublicInstructor } from "@/lib/server/data";
-import { TIER_DEFAULT_FEE, TIER_LABEL } from "@/lib/types";
+import { TIER_LABEL } from "@/lib/types";
 import { Sprout } from "./Sprout";
 import { FORMAT_LABEL, formatEventTime } from "@/lib/trials";
 
@@ -67,10 +67,6 @@ export function InstructorList({ instructors, randomOrder }: { instructors: Publ
               </div>
             </div>
             <dl className="dl">
-              <dt>受講料</dt>
-              <dd>
-                半年間の受講料総額 <strong>{(i.fee_total ?? TIER_DEFAULT_FEE[i.tier]).toLocaleString("ja-JP")}円</strong>
-              </dd>
               {i.specialties && (
                 <>
                   <dt>得意分野</dt>

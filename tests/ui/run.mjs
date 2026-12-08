@@ -156,15 +156,13 @@ log("見直し後に結果へ戻ると矛盾表示が消える");
 // インストラクター一覧
 await page.goto("http://localhost:4567/?page=instructors");
 await page.getByText("2名を表示しています").waitFor();
-assert.ok(await page.getByText("66,000円").isVisible());
-assert.ok(await page.getByText("88,000円").isVisible());
-assert.equal(await page.getByText("半年間の受講料総額").count(), 2);
+assert.equal(await page.getByText(/66,000円|88,000円|受講料/).count(), 0); // 金額は表示しない
 assert.equal(await page.getByRole("link", { name: /体験会に申し込む$/ }).count(), 1); // 募集停止中は非表示
 assert.ok(await page.getByText("現在、新しい受講生の募集を停止しています。").isVisible());
 await page.getByRole("button", { name: "オンライン対応" }).click();
 await page.getByText("1名を表示しています").waitFor();
 await page.screenshot({ path: "tests/ui/06-instructors.png", fullPage: true });
-log("インストラクター一覧：半年総額表示・募集停止中は申込み導線を非表示・絞り込み");
+log("インストラクター一覧：金額を表示しない・募集停止中は申込み導線を非表示・絞り込み");
 
 // PC 幅でも崩れないか
 const pc = await browser.newPage({ viewport: { width: 1280, height: 900 } });

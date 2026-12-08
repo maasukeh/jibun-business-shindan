@@ -46,7 +46,7 @@ export function TrialEventsAdmin({
     { name: "format", label: "開催方法", type: "select", options: Object.entries(FORMAT_LABEL) },
     { name: "capacity", label: "定員（人）", type: "number" },
     { name: "venue", label: "会場・開催方法の補足", type: "text", maxLength: 200, hint: "例：Zoom（URLはお申し込み後にご連絡）／渋谷駅近くのカフェ（詳細は個別にご連絡）", wide: true },
-    { name: "fee_text", label: "参加費", type: "text", maxLength: 100, hint: "例：無料／2,000円（当日現金）。空欄なら表示しません。" },
+    { name: "fee_text", label: "参加費", type: "text", maxLength: 100, hint: "管理用のメモです。公開画面には表示されません（参加費はお申し込み後に個別にご案内ください）。" },
     { name: "status", label: "受付状態", type: "select", options: Object.entries(EVENT_STATUS_LABEL) },
     { name: "note", label: "補足（持ち物・内容など）", type: "textarea", maxLength: 1000 },
     { name: "is_published", label: "公開する（プロフィールに日程を表示）", type: "checkbox" },

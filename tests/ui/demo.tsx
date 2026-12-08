@@ -221,7 +221,6 @@ function Demo() {
                   </div>
                 </div>
                 <dl className="dl">
-                  <dt>受講料</dt><dd>半年間の受講料総額 <strong>{i.fee_total!.toLocaleString("ja-JP")}円</strong></dd>
                   <dt>得意分野</dt><dd>{i.specialties}</dd><dt>活動地域</dt><dd>{i.area}</dd>
                   <dt>オンライン</dt><dd>{i.online ? "対応" : "非対応"}</dd>
                 </dl>

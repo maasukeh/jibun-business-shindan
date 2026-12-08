@@ -2,6 +2,7 @@
 // 本番ビルドでは npm install される本物の型定義が使われる。
 declare module "react" {
   export type ReactNode = any;
+  export type CSSProperties = Record<string, string | number>;
   export type SetStateAction<S> = S | ((prev: S) => S);
   export type Dispatch<A> = (value: A) => void;
   export interface RefObject<T> { current: T }

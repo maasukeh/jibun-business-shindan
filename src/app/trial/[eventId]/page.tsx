@@ -42,7 +42,6 @@ export default async function TrialApplyPage({ params }: { params: Promise<{ eve
               {ev.title}／{FORMAT_LABEL[ev.format]}
               {ev.venue ? `／${ev.venue}` : ""}
             </p>
-            {ev.fee_text && <p style={{ margin: 0 }}>参加費：{ev.fee_text}</p>}
           </div>
           <TrialApplyForm eventId={ev.id} instructorName={ins.name} />
         </>

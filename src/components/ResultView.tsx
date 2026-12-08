@@ -335,11 +335,6 @@ function CourseCard({ c, sessionId, related }: { c: PublicCourse; sessionId: str
           )}
         </div>
       )}
-      {c.fee_text && (
-        <p className="small">
-          <span className="tag">受講料</span> {c.fee_text}
-        </p>
-      )}
       {c.video_embed && (
         <div className="video">
           <iframe
