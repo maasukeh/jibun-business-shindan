@@ -122,6 +122,9 @@ export interface PublicInstructor {
   show_line: boolean;
   /** 外部の体験会申込みページ（このアプリ内の日程が無い場合に使用） */
   show_trial: boolean;
+  /** ホームページ・ブログ／SNS（募集状況に関係なく表示） */
+  show_web: boolean;
+  show_sns: boolean;
   /** このアプリで受付中の体験会日程（近い順） */
   events: PublicTrialEvent[];
 }
@@ -142,6 +145,8 @@ function toPublicInstructor(i: Instructor, events: PublicTrialEvent[]): PublicIn
     recruiting: i.recruiting,
     show_line: linksVisible && Boolean(i.line_url),
     show_trial: linksVisible && Boolean(i.trial_url),
+    show_web: Boolean(i.website_url),
+    show_sns: Boolean(i.sns_url),
     events: i.recruiting === "open" ? events.filter((e) => e.instructor_id === i.id) : [],
   };
 }

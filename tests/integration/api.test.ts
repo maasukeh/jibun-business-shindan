@@ -165,6 +165,15 @@ test("計測付きリダイレクト：URL未登録ならトップへ、登録�
   sql(`update instructors set recruiting = 'open' where id = ${lit(iid)}`);
   assert.equal((await call("instructor_trial", iid)).headers.get("location"), "https://example.jp/trial");
   assert.equal(sql(`select count(*) from tracking_events where target_type = 'instructor_trial' and target_id = ${lit(iid)}`), "1");
+
+  // ホームページ・SNSは募集停止中でも案内し、計測する
+  assert.equal((await call("instructor_web", iid)).headers.get("location"), "https://shindan.example.jp/");
+  sql(`update instructors set recruiting = 'closed', website_url = 'https://example.jp/home', sns_url = 'https://www.instagram.com/example' where id = ${lit(iid)}`);
+  assert.equal((await call("instructor_web", iid)).headers.get("location"), "https://example.jp/home");
+  assert.equal((await call("instructor_sns", iid)).headers.get("location"), "https://www.instagram.com/example");
+  assert.equal(sql(`select count(*) from tracking_events where target_type in ('instructor_web', 'instructor_sns') and target_id = ${lit(iid)}`), "2");
+  sql(`update instructors set is_published = false where id = ${lit(iid)}`);
+  assert.equal((await call("instructor_web", iid)).headers.get("location"), "https://shindan.example.jp/");
   sql(`delete from instructors where id = ${lit(iid)}`);
   sql(`update courses set detail_url = null where id = ${lit(cid)}`);
   sql("update app_settings set line_url = null where id = 1");

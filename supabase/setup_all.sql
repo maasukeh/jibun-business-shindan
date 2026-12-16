@@ -616,3 +616,15 @@ select * from (values
   ('年収1,000万円を目指す経営者育成プロジェクト', '年収1,000万円を目指せる事業基盤づくりに取り組む、5名限定の経営者育成プロジェクトです。収入の達成を保証するものではありません。個別相談で現在の事業や適性を確認したうえでご案内します。', null, '平野雅之', '{5}'::int[], '{}'::int[], 70, false)
 ) as v(name, description, fee_text, owner_name, recommend_stages, related_stages, sort_order, links_to_instructors)
 where not exists (select 1 from courses);
+
+-- ───────────────── 0005_instructor_links.sql
+-- インストラクターのホームページ・SNS URL を追加（何度実行しても安全）
+alter table instructors add column if not exists website_url text;
+alter table instructors add column if not exists sns_url text;
+
+-- クリック計測の種類に「ホームページ」「SNS」を追加
+alter table tracking_events drop constraint if exists tracking_events_target_type_check;
+alter table tracking_events add constraint tracking_events_target_type_check check (target_type in (
+  'line', 'booking', 'contact', 'course_detail', 'course_line', 'course_apply', 'course_video',
+  'instructor_list', 'instructor_line', 'instructor_trial', 'instructor_web', 'instructor_sns'
+));

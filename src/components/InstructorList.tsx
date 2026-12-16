@@ -128,6 +128,20 @@ export function InstructorList({ instructors, randomOrder }: { instructors: Publ
                   公式LINEで相談する
                 </a>
               )}
+              {(i.show_web || i.show_sns) && (
+                <div className="link-row">
+                  {i.show_web && (
+                    <a className="btn btn-secondary" href={href("instructor_web", i.id)} target="_blank" rel="noopener">
+                      ホームページを見る
+                    </a>
+                  )}
+                  {i.show_sns && (
+                    <a className="btn btn-secondary" href={href("instructor_sns", i.id)} target="_blank" rel="noopener">
+                      SNSを見る
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         ))}

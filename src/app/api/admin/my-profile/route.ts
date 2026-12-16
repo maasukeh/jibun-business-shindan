@@ -29,6 +29,8 @@ export async function PATCH(req: Request) {
     online: b.online === true,
     schedule: t("講座日程", b.schedule, 1000),
     line_url: u("公式LINE URL", b.line_url),
+    website_url: u("ホームページ・ブログ URL", b.website_url),
+    sns_url: u("SNS URL", b.sns_url),
     updated_at: new Date().toISOString(),
   };
   if (e.length) return badRequest("入力内容を確認してください", e);

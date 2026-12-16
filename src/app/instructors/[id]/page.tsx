@@ -39,6 +39,20 @@ export default async function InstructorProfile({ params }: { params: Promise<{ 
           {i.schedule && (<><dt>講座日程</dt><dd className="prose">{i.schedule}</dd></>)}
         </dl>
         {i.bio && <p className="prose">{i.bio}</p>}
+        {(i.show_web || i.show_sns) && (
+          <div className="link-row" style={{ marginTop: 12 }}>
+            {i.show_web && (
+              <a className="btn btn-secondary" href={`/r/instructor_web/${i.id}`} target="_blank" rel="noopener">
+                ホームページを見る
+              </a>
+            )}
+            {i.show_sns && (
+              <a className="btn btn-secondary" href={`/r/instructor_sns/${i.id}`} target="_blank" rel="noopener">
+                SNSを見る
+              </a>
+            )}
+          </div>
+        )}
       </article>
 
       <section className="section" id="schedule" aria-labelledby="schedule-title">

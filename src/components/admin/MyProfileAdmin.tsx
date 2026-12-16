@@ -11,6 +11,8 @@ const FIELDS: FieldSpec[] = [
   { name: "online", label: "オンライン対応あり", type: "checkbox" },
   { name: "schedule", label: "講座日程（初級編の開講予定など）", type: "textarea", maxLength: 1000 },
   { name: "line_url", label: "公式LINE URL", type: "url" },
+  { name: "website_url", label: "ホームページ・ブログ URL", type: "url", hint: "https:// から始まるURL。プロフィールに「ホームページを見る」ボタンが出ます。" },
+  { name: "sns_url", label: "SNS URL（Instagram・Facebookなど）", type: "url", hint: "https:// から始まるURL。プロフィールに「SNSを見る」ボタンが出ます。" },
 ];
 
 export function MyProfileAdmin({ initial }: { initial: Record<string, unknown> }) {

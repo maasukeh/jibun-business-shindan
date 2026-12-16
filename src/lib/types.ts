@@ -52,6 +52,8 @@ export interface Instructor {
   schedule: string | null;
   line_url: string | null;
   trial_url: string | null;
+  website_url: string | null;
+  sns_url: string | null;
   recruiting: "open" | "closed";
   hide_links_when_closed: boolean;
   sort_order: number;
@@ -105,6 +107,8 @@ export const CLICK_TARGETS = [
   "instructor_list",
   "instructor_line",
   "instructor_trial",
+  "instructor_web",
+  "instructor_sns",
 ] as const;
 export type ClickTarget = (typeof CLICK_TARGETS)[number];
 
@@ -119,4 +123,6 @@ export const CLICK_LABEL: Record<ClickTarget, string> = {
   instructor_list: "インストラクター一覧",
   instructor_line: "インストラクターLINE",
   instructor_trial: "インストラクター体験会",
+  instructor_web: "インストラクターのホームページ",
+  instructor_sns: "インストラクターのSNS",
 };

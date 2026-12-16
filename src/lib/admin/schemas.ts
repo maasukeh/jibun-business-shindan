@@ -82,6 +82,8 @@ export function sanitizeInstructor(input: Record<string, unknown>): Result<Recor
     schedule: text(e, "講座日程", input.schedule, 1000),
     line_url: url(e, "公式LINE URL", input.line_url),
     trial_url: url(e, "体験会申込みURL", input.trial_url),
+    website_url: url(e, "ホームページ・ブログ URL", input.website_url),
+    sns_url: url(e, "SNS URL", input.sns_url),
     recruiting: input.recruiting === "closed" ? "closed" : "open",
     hide_links_when_closed: bool(input.hide_links_when_closed),
     sort_order: int(e, "表示順", input.sort_order ?? 100, 0, 9999) ?? 100,

@@ -39,7 +39,11 @@ export async function GET(req: Request, ctx: { params: Promise<{ kind: string; i
     } else if (target.startsWith("instructor_") && isUuid(id)) {
       const rows = await db.select<Instructor>("instructors", `select=*&id=eq.${enc(id)}&is_published=eq.true`);
       const i = rows[0];
-      if (i && !(i.recruiting === "closed" && i.hide_links_when_closed)) {
+      if (i && (target === "instructor_web" || target === "instructor_sns")) {
+        // ホームページ・SNSは募集状況に関係なく案内する
+        targetId = i.id;
+        dest = target === "instructor_web" ? i.website_url : i.sns_url;
+      } else if (i && !(i.recruiting === "closed" && i.hide_links_when_closed)) {
         targetId = i.id;
         dest = target === "instructor_line" ? i.line_url : i.trial_url;
       }
