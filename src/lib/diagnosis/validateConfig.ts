@@ -175,6 +175,9 @@ export function validateConfig(input: unknown): { ok: true; config: DiagnosisCon
     if (!isInt(v) || v < lo || v > hi) e.push(`${k} は ${lo}〜${hi} の整数です`);
   }
 
+  if (c.scoreFloor !== undefined && (!isInt(c.scoreFloor) || c.scoreFloor < 0 || c.scoreFloor > 50))
+    e.push("最低点は 0〜50 の整数です");
+
   if (e.length) return { ok: false, errors: e };
   // 既知のキーだけを残して返す（余計なプロパティを保存しない）
   const cfg = input as DiagnosisConfig;
@@ -224,6 +227,7 @@ export function validateConfig(input: unknown): { ok: true; config: DiagnosisCon
     growthMaxScore: cfg.growthMaxScore,
     strengthCount: cfg.strengthCount,
     growthCount: cfg.growthCount,
+    ...(cfg.scoreFloor !== undefined ? { scoreFloor: cfg.scoreFloor } : {}),
   };
   return { ok: true, config: clean };
 }

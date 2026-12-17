@@ -33,21 +33,21 @@ export function RadarChart({ items, title = "6つの能力のバランス" }: { 
     <svg className="radar" viewBox={`0 0 ${width} ${size + 8}`} role="img" aria-label={`${title}：${summary}`}>
       <title>{`${title}：${summary}`}</title>
       {[0.25, 0.5, 0.75, 1].map((l) => (
-        <polygon key={l} points={ring(l)} fill={l === 1 ? "#fffdf9" : "none"} stroke="#e4ddd1" strokeWidth={1} />
+        <polygon key={l} points={ring(l)} fill={l === 1 ? "#fffbfd" : "none"} stroke="#eadff5" strokeWidth={1} />
       ))}
       {Array.from({ length: n }, (_, i) => {
         const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
-        return <line key={i} x1={cx} y1={cy} x2={cx + Math.cos(a) * r} y2={cy + Math.sin(a) * r} stroke="#e4ddd1" />;
+        return <line key={i} x1={cx} y1={cy} x2={cx + Math.cos(a) * r} y2={cy + Math.sin(a) * r} stroke="#eadff5" />;
       })}
       <polygon
         points={pts.map((p) => `${p.x},${p.y}`).join(" ")}
-        fill="rgba(138,168,146,0.35)"
-        stroke="#4b6a55"
+        fill="rgba(196,176,255,0.38)"
+        stroke="#8a6ad8"
         strokeWidth={2.5}
         strokeLinejoin="round"
       />
       {pts.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={4.5} fill="#4b6a55" />
+        <circle key={i} cx={p.x} cy={p.y} r={5} fill="#f08cb3" stroke="#fff" strokeWidth={1.5} />
       ))}
       {items.map((it, i) => {
         const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
@@ -65,7 +65,7 @@ export function RadarChart({ items, title = "6つの能力のバランス" }: { 
                 {ln}
               </text>
             ))}
-            <text x={lx + dx} y={top + (lines.length - 1) * 18 + 19} textAnchor={anchor} fontSize="16" fill="#4b6a55" fontWeight={700}>
+            <text x={lx + dx} y={top + (lines.length - 1) * 18 + 19} textAnchor={anchor} fontSize="16" fill="#6a4fbf" fontWeight={700}>
               {it.value}点
             </text>
           </g>

@@ -1,6 +1,7 @@
 // 診断テスト：5つの成長ステージに対応したサンプル回答で、採点・判定・おすすめ講座を自動チェックする。
 // 画面上でのみ計算し、データベースには一切記録しない（本番の診断人数・集客データに含まれない）。
 import type { Answers, DiagnosisConfig, DiagnosisResult } from "./types";
+import { DEFAULT_SCORE_FLOOR } from "./types";
 import { diagnose, publishedQuestions } from "./engine";
 import { validateConfig } from "./validateConfig";
 import type { PublicCourse } from "../types";
@@ -115,7 +116,10 @@ function independentScore(config: DiagnosisConfig, answers: Answers, questionIds
     max += Math.max(0, ...scores);
     sum += q.options.find((o) => o.value === answers[id])?.score ?? 0;
   }
-  return max > 0 ? Math.min(100, Math.max(0, Math.round((sum / max) * 100))) : 0;
+  const basis = max > 0 ? Math.min(100, Math.max(0, Math.round((sum / max) * 100))) : 0;
+  const f = config.scoreFloor;
+  const floor = typeof f === "number" && Number.isInteger(f) && f >= 0 && f <= 50 ? f : DEFAULT_SCORE_FLOOR;
+  return Math.round(floor + ((100 - floor) * basis) / 100);
 }
 
 export function runCase(config: DiagnosisConfig, sample: Sample, ctx: SuiteContext, answersOverride?: Answers): CaseResult {
@@ -155,7 +159,7 @@ export function runCase(config: DiagnosisConfig, sample: Sample, ctx: SuiteConte
 
   // 強み・育てたい力
   const sk = new Set(result.strengths.map((s) => s.key));
-  if (result.strengths.some((s) => s.score < config.strengthMinScore))
+  if (result.strengths.some((s) => (s.basis ?? s.score) < config.strengthMinScore))
     checks.push({ level: "error", message: "強み：最低点未満の能力が強みとして表示されています" });
   else if (result.growthAreas.some((g) => sk.has(g.key)))
     checks.push({ level: "error", message: "強み：同じ能力が「強み」と「育てたい力」の両方に表示されています" });

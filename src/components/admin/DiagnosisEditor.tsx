@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AbilityKey, CompareOp, Condition, DiagnosisConfig, Question } from "@/lib/diagnosis/types";
+import { DEFAULT_SCORE_FLOOR } from "@/lib/diagnosis/types";
 import { diagnose, publishedQuestions } from "@/lib/diagnosis/engine";
 import { validateConfig } from "@/lib/diagnosis/validateConfig";
 import { adminFetch, Errors } from "./api";
@@ -325,7 +326,18 @@ export function DiagnosisEditor({
       </details>
 
       <details className="box">
-        <summary>5. 点数ごとのコメント・強みの表示条件</summary>
+        <summary>5. 点数ごとのコメント・強みの表示条件・最低点</summary>
+        <div className="form-grid two">
+          <NumField
+            label="表示する点数の最低点（0〜50）"
+            value={cfg.scoreFloor ?? DEFAULT_SCORE_FLOOR}
+            onChange={(v) => mut((c) => void (c.scoreFloor = Math.min(50, v)))}
+          />
+        </div>
+        <p className="muted">
+          全部「まだできていない」を選んでも、この点数になります（例：20にすると、点数は20〜100点で表示）。
+          判定ルール・下のコメント・強みの条件は、最低点を足す前の「達成度（0〜100）」で判定するため、最低点を変えてもステージ判定は変わりません。
+        </p>
         {cfg.scoreBands.map((b, bi) => (
           <div key={bi} className="toolbar">
             <span style={{ minWidth: 90 }}>

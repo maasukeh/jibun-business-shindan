@@ -76,12 +76,12 @@ await page.getByText("STAGE 3").waitFor();
 assert.ok(await page.getByRole("heading", { name: "売上安定ステージ" }).isVisible());
 log("結果：STAGE 3 売上安定ステージ");
 
-// 点数の確認（自己理解 (4+3)/8=88, 商品設計 (2+2)/8=50, 集客 (1+2)/8=38, セールス (0+3)/8=38, 行動継続 (4+3)/8=88, 経営 (1+0)/8=13）
+// 点数の確認（達成度 88,50,38,38,88,13 → 最低点20の表示点 = 20 + 0.8 × 達成度）
 const bars = await page.locator(".bars .bar-score").allInnerTexts();
-assert.deepEqual(bars.map((t) => parseInt(t)), [88, 50, 38, 38, 88, 13]);
+assert.deepEqual(bars.map((t) => parseInt(t)), [90, 60, 50, 50, 90, 30]);
 log("6能力の点数が画面上で正しい: " + bars.map((t) => parseInt(t)).join(", "));
 const radar = await page.locator("svg.radar").getAttribute("aria-label");
-assert.ok(radar.includes("自己理解力 88点") && radar.includes("経営・仕組み化力 13点"));
+assert.ok(radar.includes("自己理解力 90点") && radar.includes("経営・仕組み化力 30点"));
 assert.equal(await page.locator("svg.radar circle").count(), 6);
 log("レーダーチャートを6頂点で描画");
 const strengths = await page.locator("#strengths ~ ul > li > strong").allInnerTexts();

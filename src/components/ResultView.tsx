@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type RefObject } from "react";
 import type { Answers, DiagnosisConfig } from "@/lib/diagnosis/types";
-import { diagnose } from "@/lib/diagnosis/engine";
+import { diagnose, scoreFloorOf } from "@/lib/diagnosis/engine";
 import type { PublicCourse, PublicSettings } from "@/lib/types";
 import { AbilityBars, RadarChart } from "./RadarChart";
 import { renderShareImage } from "./shareImage";
@@ -130,7 +130,7 @@ export function ResultView({ headingRef, config, answers, courses, settings, ses
         <div className="card">
           <AbilityBars items={result.abilities} />
           <p className="muted small" style={{ marginTop: 16, marginBottom: 0 }}>
-            各能力は2つの質問の回答から100点満点で算出しています。
+            各能力は2つの質問の回答から、{scoreFloorOf(config)}〜100点で算出しています。
           </p>
         </div>
       </section>

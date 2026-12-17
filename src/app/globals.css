@@ -1018,3 +1018,225 @@ details.box > summary {
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 8px;
 }
+
+/* ───────────────── 公開画面：パステルカラーの明るいテーマ ─────────────────
+   ピンク・ラベンダー・ミント・レモンの淡い色。文字色は濃い色のまま（読みやすさ・コントラストを保つ）。 */
+.theme-pastel {
+  --ivory: #fff9fb;
+  --white: #ffffff;
+  --beige: #fff2d9;       /* レモン */
+  --beige-deep: #f3d796;
+  --sage: #9adcc6;        /* ミント */
+  --sage-soft: #e4f7f0;
+  --sage-deep: #2f7462;   /* 白文字とのコントラスト比 5.6:1 */
+  --pink: #ffe4ee;
+  --pink-deep: #b0476f;   /* 白文字とのコントラスト比 5.3:1 */
+  --lav: #c9b6ff;
+  --lav-soft: #f1ebff;
+  --lav-deep: #5f45b5;    /* 白背景で 7:1 */
+  --text: #3a3348;
+  --text-sub: #5f5870;
+  --line: #efe3f1;
+  --shadow: 0 6px 24px rgba(180, 140, 200, 0.14);
+  --font-serif: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 8% 4%, #ffe3ef 0, rgba(255, 227, 239, 0) 340px),
+    radial-gradient(circle at 96% 18%, #e7ddff 0, rgba(231, 221, 255, 0) 380px),
+    radial-gradient(circle at 4% 62%, #dcf6ee 0, rgba(220, 246, 238, 0) 360px),
+    radial-gradient(circle at 94% 88%, #fff1cf 0, rgba(255, 241, 207, 0) 340px),
+    linear-gradient(180deg, #fffafd 0%, #fbf8ff 50%, #f7fdfb 100%);
+}
+.theme-pastel h1,
+.theme-pastel h2,
+.theme-pastel h3 {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.theme-pastel .site-header {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border-bottom: 0;
+  box-shadow: 0 2px 0 0 #ffe4ee, 0 4px 0 0 #f1ebff, 0 6px 0 0 #e4f7f0;
+}
+.theme-pastel .site-footer {
+  border-top: 0;
+  background: rgba(255, 255, 255, 0.55);
+}
+.theme-pastel .card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: #f3e8f4;
+  border-radius: 22px;
+}
+.theme-pastel .card-soft {
+  background: linear-gradient(135deg, #e9f9f3 0%, #f1ecff 100%);
+}
+.theme-pastel .card-pink {
+  background: linear-gradient(135deg, #ffe8f0 0%, #fff4dc 100%);
+}
+.theme-pastel .section-title::before {
+  width: 10px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ff9fc2, #b9a2ff, #8fdcc3);
+}
+
+/* ボタン：パステルのグラデーションに濃い文字 */
+.theme-pastel .btn {
+  box-shadow: 0 4px 14px rgba(190, 150, 220, 0.25);
+}
+.theme-pastel .btn-primary {
+  background: linear-gradient(120deg, #ffb3cd 0%, #cdb8ff 55%, #a8e6d2 100%);
+  color: #3a2f52;
+}
+.theme-pastel .btn-primary:hover:not([disabled]) {
+  background: linear-gradient(120deg, #ffa3c2 0%, #c0a8ff 55%, #95dfc7 100%);
+}
+.theme-pastel .btn-secondary {
+  background: #fff;
+  color: var(--lav-deep);
+  border-color: var(--lav);
+}
+.theme-pastel .btn-pink {
+  background: linear-gradient(120deg, #ffa8c6 0%, #ffc7a8 100%);
+  color: #5a2440;
+}
+.theme-pastel .btn-ghost {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+}
+.theme-pastel .btn-line {
+  box-shadow: 0 4px 14px rgba(6, 122, 58, 0.18);
+}
+
+/* トップ画面 */
+.theme-pastel .hero-catch {
+  color: var(--lav-deep);
+}
+.theme-pastel .worries li {
+  border: 0;
+  background: #fff0f5;
+  box-shadow: 0 3px 12px rgba(230, 160, 190, 0.12);
+}
+.theme-pastel .worries li:nth-child(2) {
+  background: #f1ebff;
+}
+.theme-pastel .worries li:nth-child(3) {
+  background: #e4f7f0;
+}
+.theme-pastel .badge {
+  background: #fff;
+  border: 2px solid #f6e2a8;
+}
+.theme-pastel .badge:nth-child(2) {
+  border-color: #ffc9dc;
+}
+.theme-pastel .badge:nth-child(3) {
+  border-color: #c9b6ff;
+}
+
+/* 質問画面 */
+.theme-pastel .progress {
+  height: 12px;
+  background: #f3edf8;
+}
+.theme-pastel .progress > span {
+  background: linear-gradient(90deg, #ffb3cd, #c9b6ff, #9adcc6);
+}
+.theme-pastel .q-number {
+  color: var(--lav-deep);
+  font-weight: 700;
+}
+.theme-pastel .option {
+  border-color: #f0e6f3;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+}
+.theme-pastel .option:hover {
+  border-color: #ffc2d7;
+  background: #fffafc;
+}
+.theme-pastel .option[aria-checked="true"] {
+  border-color: #b79cff;
+  background: linear-gradient(120deg, #fff0f6 0%, #f3edff 100%);
+}
+.theme-pastel .option .mark {
+  border-color: #e3d3f0;
+}
+.theme-pastel .option[aria-checked="true"] .mark {
+  border-color: #8a6ad8;
+  background: linear-gradient(135deg, #ff9fc2, #9f82f0);
+}
+
+/* 結果画面 */
+.theme-pastel .stage-hero {
+  border: 0;
+  background: linear-gradient(135deg, #ffe6f0 0%, #efe8ff 45%, #e2f7ef 80%, #fff4d6 100%);
+  box-shadow: var(--shadow);
+}
+.theme-pastel .stage-no {
+  color: var(--lav-deep);
+  border-color: var(--lav);
+  font-weight: 700;
+}
+.theme-pastel .stage-steps span {
+  background: rgba(255, 255, 255, 0.8);
+}
+.theme-pastel .stage-steps span.on {
+  background: linear-gradient(90deg, #ff9fc2, #b9a2ff);
+}
+.theme-pastel .bar-score {
+  color: var(--lav-deep);
+  font-weight: 700;
+}
+.theme-pastel .bar-track {
+  background-color: #f3edf8;
+}
+.theme-pastel .bar-fill {
+  background: linear-gradient(90deg, #ffbcd3, #c9b6ff 60%, #9adcc6);
+}
+.theme-pastel .pill-list li,
+.theme-pastel .actions-list li {
+  border-color: #f3e8f4;
+  border-radius: 18px;
+}
+.theme-pastel .actions-list li::before {
+  background: linear-gradient(135deg, #ffd0e0, #dccfff);
+  color: #5a2f6e;
+}
+.theme-pastel .course {
+  border-left-color: #c9b6ff;
+}
+.theme-pastel .course-related {
+  border-left-color: #ffd1a8;
+}
+.theme-pastel .ab div {
+  background: #fbf7ff;
+}
+.theme-pastel .ab strong {
+  color: var(--lav-deep);
+}
+.theme-pastel .notice {
+  background: #fffaeb;
+  border-color: #f6e2a8;
+}
+.theme-pastel .disclaimer {
+  border-color: #e8d9f0;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* インストラクター一覧 */
+.theme-pastel .chip {
+  border-color: #efe3f1;
+}
+.theme-pastel .chip[aria-pressed="true"] {
+  border-color: #b79cff;
+  background: #f1ebff;
+}
+.theme-pastel .avatar {
+  background: linear-gradient(135deg, #ffe4ee, #e4f7f0);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px #f1ebff;
+}
+.theme-pastel .tag-pink {
+  color: #8a3558;
+}

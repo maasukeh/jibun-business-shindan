@@ -10,7 +10,7 @@ const all = (q1: number, q2: number, q3: number, rest: number | number[] = 2): A
   for (let i = 4; i <= 15; i++) a[`q${i}`] = Array.isArray(rest) ? rest[i - 4] : rest;
   return a;
 };
-const score = (a: Answers, key: string) => computeAbilityScores(C, a).find((x) => x.key === key)!.score;
+const score = (a: Answers, key: string) => computeAbilityScores(C, a).find((x) => x.key === key)!.basis!;
 
 test("15問すべて回答で完了判定、14問では未完了", () => {
   const a = all(2, 2, 2);
@@ -44,7 +44,7 @@ test("点数帯コメントの境界", () => {
   for (let s = 0; s <= 8; s++) {
     const r = all(2, 2, 2, [Math.min(s, 4), Math.max(0, s - 4), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
     const ab = computeAbilityScores(C, r)[0];
-    map[ab.score] = ab.comment;
+    map[ab.basis!] = ab.comment;
   }
   assert.equal(map[0], "これから育てていける力です。");
   assert.equal(map[13], "これから育てていける力です。");
@@ -122,7 +122,7 @@ test("強み：50点未満は強みとして表示しない／同点は固定順
   const mixed = diagnose(C, all(2, 2, 2, [4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 2, 2]));
   const sk = new Set(mixed.strengths.map((s) => s.key));
   assert.ok(mixed.growthAreas.every((g) => !sk.has(g.key)));
-  assert.ok(mixed.strengths.every((s) => s.score >= 50));
+  assert.ok(mixed.strengths.every((s) => s.basis! >= 50));
   assert.ok(mixed.strengths.length <= 3 && mixed.growthAreas.length <= 2);
   // 強みには根拠となる実際の回答が付く
   assert.ok(mixed.strengths[0].evidence.length === 2);
@@ -157,4 +157,20 @@ test("初期設定は検証を通過する／不正な設定は拒否される",
   extra.questions[0].onClick = "alert(1)";
   const r2 = validateConfig(extra);
   assert.ok(r2.ok && !("onClick" in r2.config.questions[0]) && !("__proto_evil" in r2.config));
+});
+
+test("表示点：最低点20点（全問「まだできていない」でも20点、満点は100点、判定は達成度のまま）", () => {
+  const show = (a: Answers, key: string) => computeAbilityScores(C, a).find((x) => x.key === key)!.score;
+  assert.equal(show(all(0, 0, 0, 0), "sales"), 20);
+  assert.equal(show(all(0, 0, 0, 4), "sales"), 100);
+  assert.ok(computeAbilityScores(C, all(0, 0, 0, 0)).every((x) => x.score === 20 && x.basis === 0));
+  // 達成度50 → 表示60
+  assert.equal(Math.round(20 + 0.8 * 50), 60);
+  const r = diagnose({ ...C, scoreFloor: 0 }, all(0, 0, 0, 0));
+  assert.ok(r.abilities.every((x) => x.score === 0));
+  // 最低点を変えてもステージ判定は変わらない
+  for (const v of [0, 1, 2, 3, 4]) {
+    const a = all(v, v, v, v);
+    assert.equal(diagnose({ ...C, scoreFloor: 0 }, a).stage, diagnose(C, a).stage);
+  }
 });

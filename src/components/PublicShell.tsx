@@ -15,7 +15,7 @@ export function PublicShell({
   operator?: string | null;
 }) {
   return (
-    <div className="page">
+    <div className="page theme-pastel">
       <header className="site-header">
         <a href="/">
           <Sprout size={28} />

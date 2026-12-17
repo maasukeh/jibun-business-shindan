@@ -13,5 +13,5 @@ await build({
   logLevel: "warning",
 });
 copyFileSync("src/app/globals.css", "tests/ui/dist/globals.css");
-writeFileSync("tests/ui/dist/index.html", `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="globals.css"></head><body><main class="container"><div id="root"></div></main><script src="app.js"></script></body></html>`);
+writeFileSync("tests/ui/dist/index.html", `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="globals.css"></head><body><div class="page theme-pastel"><main class="container"><div id="root"></div></main></div><script src="app.js"></script></body></html>`);
 console.log("built");

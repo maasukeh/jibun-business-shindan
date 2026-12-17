@@ -21,14 +21,14 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("canvas not supported");
 
-  ctx.fillStyle = "#fbf8f2";
+  ctx.fillStyle = "#fff7fb";
   ctx.fillRect(0, 0, W, H);
   // 装飾：淡い円
-  ctx.fillStyle = "#f3e1de";
+  ctx.fillStyle = "#ffe3ee";
   ctx.beginPath();
   ctx.arc(W - 80, 120, 160, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "#e5ede6";
+  ctx.fillStyle = "#ddf5ee";
   ctx.beginPath();
   ctx.arc(90, H - 90, 200, 0, Math.PI * 2);
   ctx.fill();
@@ -39,7 +39,7 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
   ctx.fillText(input.appTitle, W / 2, 110);
 
   // ステージ
-  ctx.fillStyle = "#4b6a55";
+  ctx.fillStyle = "#6a4fbf";
   ctx.font = `600 40px ${FONT}`;
   ctx.fillText(`STAGE ${input.stage}`, W / 2, 200);
   ctx.fillStyle = "#34332f";
@@ -50,7 +50,7 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
   const gap = 12;
   const total = input.totalStages * stepW + (input.totalStages - 1) * gap;
   for (let i = 0; i < input.totalStages; i++) {
-    ctx.fillStyle = i < input.stage ? "#8aa892" : "#efe6d8";
+    ctx.fillStyle = i < input.stage ? "#b9a2ff" : "#f1ecfb";
     roundRect(ctx, W / 2 - total / 2 + i * (stepW + gap), 320, stepW, 14, 7);
     ctx.fill();
   }
@@ -64,7 +64,7 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
     return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k] as const;
   };
-  ctx.strokeStyle = "#e4ddd1";
+  ctx.strokeStyle = "#eadff5";
   ctx.lineWidth = 2;
   for (const k of [0.25, 0.5, 0.75, 1]) {
     ctx.beginPath();
@@ -85,9 +85,9 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
     i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
   });
   ctx.closePath();
-  ctx.fillStyle = "rgba(138,168,146,0.4)";
+  ctx.fillStyle = "rgba(196,176,255,0.42)";
   ctx.fill();
-  ctx.strokeStyle = "#4b6a55";
+  ctx.strokeStyle = "#6a4fbf";
   ctx.lineWidth = 5;
   ctx.stroke();
 
@@ -100,7 +100,7 @@ export async function renderShareImage(input: ShareImageInput): Promise<Blob> {
     ctx.fillStyle = "#34332f";
     ctx.font = `600 32px ${SANS}`;
     ctx.fillText(a.name, x + dx, y);
-    ctx.fillStyle = "#4b6a55";
+    ctx.fillStyle = "#6a4fbf";
     ctx.font = `700 36px ${SANS}`;
     ctx.fillText(`${a.score}点`, x + dx, y + 44);
   });

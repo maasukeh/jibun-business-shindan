@@ -111,7 +111,7 @@ test("診断の開始→進捗→完了がDBに保存され、点数とステー
   assert.equal(row.completed, true);
   assert.equal(row.stage, 5);
   assert.equal(row.matched_rule_id, "stage5");
-  assert.equal(row.ability_scores.management, 50);
+  assert.equal(row.ability_scores.management, 60); // 達成度50 → 表示60（最低点20）
   assert.equal(row.reached_question, 15);
   assert.equal(sql(`select count(*) from diagnosis_answers where session_id = ${lit(sessionId)}`), "15");
   assert.equal(sql(`select label from diagnosis_answers where session_id = ${lit(sessionId)} and question_id = 'q2'`), "80万円以上");

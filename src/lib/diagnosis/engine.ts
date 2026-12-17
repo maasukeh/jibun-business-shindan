@@ -10,6 +10,7 @@ import type {
   HighlightedAbility,
   Question,
 } from "./types";
+import { DEFAULT_SCORE_FLOOR } from "./types";
 
 // 判定ロジックは任意コードを実行しない。条件はすべて宣言的なデータ（比較演算子の列挙）で表現する。
 
@@ -55,17 +56,31 @@ export function computeAbilityScores(config: DiagnosisConfig, answers: Answers):
       sum += optionOf(q, answers[qid])?.score ?? 0;
     }
     // 例: (Q4 + Q5) ÷ 8 × 100 を整数に丸める
-    const score = max > 0 ? Math.round((sum / max) * 100) : 0;
-    const clamped = Math.min(100, Math.max(0, score));
+    const raw = max > 0 ? Math.round((sum / max) * 100) : 0;
+    const basis = Math.min(100, Math.max(0, raw));
     return {
       key: a.key,
       name: a.name,
       description: a.description,
-      score: clamped,
-      comment: commentFor(config, clamped),
+      score: displayScore(config, basis),
+      basis,
+      comment: commentFor(config, basis),
     };
   });
 }
+
+export function scoreFloorOf(config: DiagnosisConfig): number {
+  const f = config.scoreFloor;
+  return typeof f === "number" && Number.isInteger(f) && f >= 0 && f <= 50 ? f : DEFAULT_SCORE_FLOOR;
+}
+
+/** 達成度（0〜100）を表示点（最低点〜100）に変換する。全問「まだできていない」でも0点にならないようにする */
+export function displayScore(config: DiagnosisConfig, basis: number): number {
+  const floor = scoreFloorOf(config);
+  return Math.round(floor + ((100 - floor) * basis) / 100);
+}
+
+const basisOf = (a: AbilityScore) => a.basis ?? a.score;
 
 function compare(op: CompareOp, actual: number, value?: number, values?: number[]): boolean {
   switch (op) {
@@ -106,7 +121,7 @@ export function evaluateCondition(
 }
 
 function scoreMap(abilities: AbilityScore[]): Record<AbilityKey, number> {
-  return Object.fromEntries(abilities.map((a) => [a.key, a.score])) as Record<AbilityKey, number>;
+  return Object.fromEntries(abilities.map((a) => [a.key, basisOf(a)])) as Record<AbilityKey, number>;
 }
 
 function evidenceFor(config: DiagnosisConfig, answers: Answers, qids: string[]): Evidence[] {
@@ -165,14 +180,14 @@ export function pickHighlights(config: DiagnosisConfig, answers: Answers, abilit
     evidence: evidenceFor(config, answers, def.get(a.key)?.questionIds ?? []),
   });
   const strengths = [...abilities]
-    .filter((a) => a.score >= config.strengthMinScore)
-    .sort((a, b) => b.score - a.score || order.get(a.key)! - order.get(b.key)!)
+    .filter((a) => basisOf(a) >= config.strengthMinScore)
+    .sort((a, b) => basisOf(b) - basisOf(a) || order.get(a.key)! - order.get(b.key)!)
     .slice(0, config.strengthCount)
     .map(withEvidence);
   const strengthKeys = new Set(strengths.map((s) => s.key));
   const growthAreas = [...abilities]
-    .filter((a) => a.score <= config.growthMaxScore && !strengthKeys.has(a.key))
-    .sort((a, b) => a.score - b.score || order.get(a.key)! - order.get(b.key)!)
+    .filter((a) => basisOf(a) <= config.growthMaxScore && !strengthKeys.has(a.key))
+    .sort((a, b) => basisOf(a) - basisOf(b) || order.get(a.key)! - order.get(b.key)!)
     .slice(0, config.growthCount)
     .map(withEvidence);
   return { strengths, growthAreas };

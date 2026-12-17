@@ -276,6 +276,7 @@ export const DEFAULT_CONFIG: DiagnosisConfig = {
   ],
   strengthMinScore: 50,
   growthMaxScore: 74,
+  scoreFloor: 20,
   strengthCount: 3,
   growthCount: 2,
 };

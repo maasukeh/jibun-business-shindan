@@ -102,7 +102,15 @@ export interface DiagnosisConfig {
   growthMaxScore: number;
   strengthCount: number;
   growthCount: number;
+  /**
+   * 表示する点数の最低点（0〜50）。未設定の場合は DEFAULT_SCORE_FLOOR。
+   * 表示点 = 最低点 + (100 − 最低点) × 達成度 ÷ 100。
+   * 判定ルール・点数コメント・強み／育てたい力の条件は、最低点を加える前の「達成度（0〜100）」で判定する。
+   */
+  scoreFloor?: number;
 }
+
+export const DEFAULT_SCORE_FLOOR = 20;
 
 export type Answers = Record<string, number>;
 
@@ -110,7 +118,10 @@ export interface AbilityScore {
   key: AbilityKey;
   name: string;
   description: string;
+  /** 結果画面に表示する点数（最低点〜100） */
   score: number;
+  /** 判定に使う達成度（0〜100）。古い保存結果には無い */
+  basis?: number;
   comment: string;
 }
 
