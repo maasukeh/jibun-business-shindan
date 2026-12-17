@@ -1240,3 +1240,135 @@ details.box > summary {
 .theme-pastel .tag-pink {
   color: #8a3558;
 }
+
+/* ───────────────── 特集講座（あなたにおすすめの次のステップ）
+   白・アイボリー基調、大きめの文字。価格は特集講座で価格を入力した場合だけ表示。 */
+.featured-intro,
+.featured-course {
+  background: #fffdf8;
+  border: 1px solid #efe6d6;
+}
+.featured-intro p {
+  font-size: 1.125rem;
+  line-height: 1.95;
+  margin: 0 0 14px;
+}
+.featured-intro p:last-child {
+  margin-bottom: 0;
+}
+.featured-quote {
+  text-align: center;
+  font-weight: 700;
+  color: #5b4a3a;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px 10px;
+  border: 1px dashed #e7d7c0;
+}
+.featured-course {
+  margin-top: 16px;
+  text-align: left;
+}
+.featured-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin: 0 0 18px;
+  background: #fff;
+}
+.featured-start {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #fff4dc;
+  color: #6b4b12;
+  font-weight: 700;
+}
+.featured-name {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+.featured-catch {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #7a4a5d;
+  margin: 0 0 18px;
+}
+.featured-learn {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  border: 1px solid #f1e8da;
+}
+.featured-learn h4 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+}
+.featured-learn ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.featured-learn li {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  margin: 2px 0;
+}
+.course-price {
+  text-align: center;
+  background: #ffffff;
+  border: 2px solid #f6dfe3;
+  border-radius: 18px;
+  padding: 16px 12px;
+  margin: 6px 0 18px;
+}
+.course-price p {
+  margin: 0;
+}
+.course-price-title {
+  font-weight: 700;
+  color: var(--text-sub);
+}
+.course-price-regular {
+  font-size: 1.0625rem;
+  color: var(--text-sub);
+  margin-top: 4px !important;
+}
+.course-price-regular s {
+  text-decoration-thickness: 2px;
+}
+.course-price-sale {
+  margin-top: 6px !important;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.course-price-label {
+  font-weight: 700;
+  color: #b3261e;
+}
+.course-price-sale strong {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  color: #c62828; /* 白背景でコントラスト比 5.6:1 */
+  letter-spacing: 0.02em;
+}
+.btn-apply {
+  background: #b8486f;
+  color: #ffffff;
+  border: 0;
+  font-size: 1.0625rem;
+  min-height: 60px;
+  padding: 14px 12px;
+  text-align: center;
+  justify-content: center;
+  letter-spacing: 0.02em;
+}
+.btn-apply:hover {
+  background: #a23d61;
+}

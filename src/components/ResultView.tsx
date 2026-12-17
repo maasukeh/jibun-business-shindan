@@ -27,7 +27,10 @@ export function trackedHref(kind: string, id: string | null, sessionId: string |
 export function ResultView({ headingRef, config, answers, courses, settings, sessionId, onReview, onRestart }: Props) {
   const result = useMemo(() => diagnose(config, answers), [config, answers]);
   const stage = config.stages.find((s) => s.stage === result.stage) ?? config.stages[0];
-  const recommended = courses.filter((c) => c.recommend_stages.includes(result.stage));
+  const recommendedAll = courses.filter((c) => c.recommend_stages.includes(result.stage));
+  // 「次のステップ」として大きく案内する講座（特集）と、通常の講座カード
+  const featured = recommendedAll.filter((c) => c.featured);
+  const recommended = recommendedAll.filter((c) => !c.featured);
   const related = courses.filter((c) => c.related_stages.includes(result.stage) && !recommended.includes(c));
   const totalStages = config.stages.length;
   const [shareMsg, setShareMsg] = useState<string | null>(null);
@@ -206,6 +209,11 @@ export function ResultView({ headingRef, config, answers, courses, settings, ses
 
       <LeafDivider />
 
+      {/* 特集講座：あなたにおすすめの次のステップ */}
+      {featured.map((c) => (
+        <FeaturedCourse key={c.id} c={c} sessionId={sessionId} />
+      ))}
+
       {/* 9〜11 おすすめ講座・理由・詳細ボタン */}
       <section className="section" aria-labelledby="courses">
         <h2 className="section-title" id="courses">
@@ -227,7 +235,7 @@ export function ResultView({ headingRef, config, answers, courses, settings, ses
           )}
         </div>
         {stage.extra && <p className="center"><span className="tag tag-pink">{stage.extra}</span></p>}
-        {recommended.length === 0 && <p className="card">講座のご案内は準備中です。</p>}
+        {recommendedAll.length === 0 && <p className="card">講座のご案内は準備中です。</p>}
         {recommended.map((c) => (
           <CourseCard key={c.id} c={c} sessionId={sessionId} />
         ))}
@@ -310,6 +318,99 @@ export function ResultView({ headingRef, config, answers, courses, settings, ses
         この診断は、ご自身の回答を整理するためのものです。科学的に検証された能力検査や、売上・収入の予測ではありません。表示している目標は取り組みの目安であり、成果を保証するものではありません。成長ステージの判定条件は、今後の運用を通じて見直すことがあります。
       </p>
     </div>
+  );
+}
+
+function FeaturedCourse({ c, sessionId }: { c: PublicCourse; sessionId: string | null }) {
+  const hid = `featured-${c.id}`;
+  return (
+    <section className="section featured" aria-labelledby={hid}>
+      <h2 className="section-title" id={hid}>
+        {c.next_step_title?.trim() || "あなたにおすすめの次のステップ"}
+      </h2>
+      <div className="card featured-intro">
+        {(c.next_step_text ?? "")
+          .split(/\n{2,}/)
+          .map((para) => para.trim())
+          .filter(Boolean)
+          .map((para, i) =>
+            /^「.*」$/.test(para) ? (
+              <p key={i} className="featured-quote">{para}</p>
+            ) : (
+              <p key={i}>{para}</p>
+            ),
+          )}
+      </div>
+      <article className="card featured-course" aria-label={c.name}>
+        {c.image_url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="featured-image" src={c.image_url} alt={`${c.name}のご案内`} loading="lazy" />
+        )}
+        {c.start_label && <p className="featured-start">{c.start_label}</p>}
+        <h3 className="featured-name">
+          {c.name.split(/[ 　](.*)/s).filter(Boolean).map((part, i, arr) => (
+            <span key={i} style={{ display: "block" }}>
+              {part}
+              {i < arr.length - 1 ? " " : ""}
+            </span>
+          ))}
+        </h3>
+        {c.catch_copy && <p className="featured-catch">{c.catch_copy}</p>}
+        {c.learnings.length > 0 && (
+          <div className="featured-learn">
+            <h4>講座で学べること</h4>
+            <ul>
+              {c.learnings.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {c.description && <p className="prose">{c.description}</p>}
+        {c.owner_name && <p className="muted small">担当：{c.owner_name}</p>}
+        {c.sale_price_text && (
+          <div className="course-price" data-price-ok="">
+            <p className="course-price-title">受講料</p>
+            {c.regular_price_text && (
+              <p className="course-price-regular">
+                通常価格 <s aria-label={`通常価格 ${c.regular_price_text}`}>{c.regular_price_text}</s>
+              </p>
+            )}
+            <p className="course-price-sale">
+              <span className="course-price-label">{c.sale_price_label || "特別価格"}</span>
+              <strong>{c.sale_price_text}</strong>
+            </p>
+          </div>
+        )}
+        <div className="stack">
+          {c.has_apply && (
+            <a className="btn btn-apply" data-price-ok="" href={trackedHref("course_apply", c.id, sessionId)} target="_blank" rel="noopener">
+              {c.apply_label?.trim() || "この講座に申し込む"}
+            </a>
+          )}
+          {c.has_apply && (
+            <p className="small muted" style={{ margin: 0 }}>
+              お申し込みフォームが開きます。フォームの送信後に、お支払い方法のご案内があります。
+            </p>
+          )}
+          {c.has_detail && (
+            <a className="btn btn-secondary" href={trackedHref("course_detail", c.id, sessionId)} target="_blank" rel="noopener">
+              講座を詳しく見る
+            </a>
+          )}
+          {c.has_video_link && (
+            <a className="btn btn-secondary" href={trackedHref("course_video", c.id, sessionId)} target="_blank" rel="noopener">
+              紹介動画を見る
+            </a>
+          )}
+          {c.has_line && (
+            <a className="btn btn-line" href={trackedHref("course_line", c.id, sessionId)} target="_blank" rel="noopener">
+              この講座の公式LINE
+            </a>
+          )}
+        </div>
+      </article>
+    </section>
   );
 }
 

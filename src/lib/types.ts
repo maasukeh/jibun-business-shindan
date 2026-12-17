@@ -37,6 +37,17 @@ export interface Course {
   links_to_instructors: boolean;
   is_published: boolean;
   sort_order: number;
+  /* ── 特集講座の案内（next_step_text があると、結果画面で「次のステップ」として大きく案内） ── */
+  image_url: string | null;
+  next_step_title: string | null;
+  next_step_text: string | null;
+  catch_copy: string | null;
+  start_label: string | null;
+  learnings: string | null;
+  regular_price_text: string | null;
+  sale_price_label: string | null;
+  sale_price_text: string | null;
+  apply_label: string | null;
 }
 
 export interface Instructor {
@@ -78,6 +89,19 @@ export interface PublicCourse {
   has_apply: boolean;
   /** ボタンをインストラクター一覧（体験会申込み）へつなぐ */
   links_to_instructors: boolean;
+  /** 「次のステップ」として大きく案内する講座（next_step_text が入っている） */
+  featured: boolean;
+  image_url: string | null;
+  next_step_title: string | null;
+  next_step_text: string | null;
+  catch_copy: string | null;
+  start_label: string | null;
+  learnings: string[];
+  /** 価格表示は、モニター価格などを入力した講座だけ（それ以外の講座は金額を表示しない） */
+  regular_price_text: string | null;
+  sale_price_label: string | null;
+  sale_price_text: string | null;
+  apply_label: string | null;
 }
 
 export interface PublicSettings {

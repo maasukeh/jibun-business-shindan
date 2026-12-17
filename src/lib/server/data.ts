@@ -101,6 +101,20 @@ export const getPublicCourses = cache(async (): Promise<PublicCourse[]> => {
       has_line: Boolean(c.line_url),
       has_apply: Boolean(c.apply_url),
       links_to_instructors: Boolean(c.links_to_instructors),
+      featured: Boolean(c.next_step_text?.trim()),
+      image_url: c.image_url ?? null,
+      next_step_title: c.next_step_title ?? null,
+      next_step_text: c.next_step_text ?? null,
+      catch_copy: c.catch_copy ?? null,
+      start_label: c.start_label ?? null,
+      learnings: (c.learnings ?? "")
+        .split("\n")
+        .map((l) => l.replace(/^[・\-\s]+/, "").trim())
+        .filter(Boolean),
+      regular_price_text: c.sale_price_text ? c.regular_price_text ?? null : null,
+      sale_price_label: c.sale_price_text ? c.sale_price_label ?? null : null,
+      sale_price_text: c.sale_price_text ?? null,
+      apply_label: c.apply_label ?? null,
     }));
   } catch {
     return [];

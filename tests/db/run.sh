@@ -10,5 +10,6 @@ $P -d shindan_test -f supabase/migrations/0002_functions.sql
 $P -d shindan_test -f supabase/migrations/0004_trials.sql
 $P -d shindan_test -f supabase/migrations/0005_instructor_links.sql
 $P -d shindan_test -f supabase/seed.sql
+$P -d shindan_test -f supabase/migrations/0006_featured_course.sql
 $P -d shindan_test -f tests/db/test.sql
 $P -d shindan_test -f tests/db/test_trials.sql

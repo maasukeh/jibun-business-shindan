@@ -24,9 +24,24 @@ window.fetch = (async (input: RequestInfo, init?: RequestInit) => {
 
 const course = (id: string, name: string, rec: number[], rel: number[] = [], extra: Partial<PublicCourse> = {}): PublicCourse => ({
   id, name, description: "講座の説明文です。", point_a: null, point_b: null, fee_text: null, owner_name: "平野雅之",
-  recommend_stages: rec, related_stages: rel, video_embed: null, has_video_link: false, has_detail: false, has_line: false, has_apply: false, links_to_instructors: false, ...extra,
+  recommend_stages: rec, related_stages: rel, video_embed: null, has_video_link: false, has_detail: false, has_line: false, has_apply: false, links_to_instructors: false,
+  featured: false, image_url: null, next_step_title: null, next_step_text: null, catch_copy: null, start_label: null, learnings: [],
+  regular_price_text: null, sale_price_label: null, sale_price_text: null, apply_label: null, ...extra,
 });
 const courses: PublicCourse[] = [
+  // 特集講座（supabase/migrations/0006_featured_course.sql と同じ内容）
+  course("00000000-0000-4000-8000-000000000010", "AI×まーちゃん式 10万円商品作成講座", [2], [], {
+    description: "知識を学ぶだけではなく、実践ワークを通じて自分の商品を具体化する講座です。\nやさしい自分ビジネスの教習所・中級編へ進む前の、商品づくりのステップとしてご案内しています。",
+    has_apply: true, featured: true,
+    image_url: (window as any).__featuredImage ?? null,
+    next_step_title: "あなたにおすすめの次のステップ",
+    next_step_text: "あなたはすでに、自分の商品を提供するための土台ができています。\n\n次のステップは、あなたの経験・知識・想いを、より深くお客様の役に立てる商品へと育てることです。\n\n「私に10万円の商品なんて作れるのかな？」\n\nそう思っていても大丈夫です。\n\nAIとまーちゃん式の商品づくりを組み合わせて、あなたらしい商品を一緒に考えていきましょう。",
+    catch_copy: "あなたの経験が、誰かの未来を変える商品になる。",
+    start_label: "2027年スタート！",
+    learnings: ["自分の経験や強みの棚卸し", "10万円の商品を作るための考え方", "お客様のA地点とB地点の設定", "AIを活用した商品コンセプトの作成", "商品づくりに役立つプロンプトの考え方", "自分の商品に自信を持つためのマインド", "10万円商品のカリキュラム設計"],
+    regular_price_text: "66,000円", sale_price_label: "今回のモニター価格", sale_price_text: "39,800円",
+    apply_label: "モニター価格39,800円で申し込む",
+  }),
   course("00000000-0000-4000-8000-000000000001", "やさしい自分ビジネスの教習所 初級編", [1], [], {
     owner_name: "初級編インストラクター", links_to_instructors: true,
     has_detail: false, point_a: "何から始めればよいかわからない", point_b: "毎月3万円の売上を安定して作る",
@@ -48,7 +63,7 @@ const previewSettings = {
 };
 const money = new URLSearchParams(location.search).get("money") === "1" || sessionStorage.getItem("money") === "1";
 if (money) sessionStorage.setItem("money", "1");
-const testCourses = courses.map((c, i) => (i === 0 ? { ...c, has_detail: false, links_to_instructors: true, description: money ? "受講料 66,000円" : c.description } : c));
+const testCourses = courses.map((c) => (c.id.endsWith("0001") ? { ...c, has_detail: false, links_to_instructors: true, description: money ? "受講料 66,000円" : c.description } : c));
 if (location.pathname === "/admin/preview") {
   const sp = new URLSearchParams(location.search);
   const sample = SAMPLES.find((x) => x.id === sp.get("sample")) ?? SAMPLES[0];

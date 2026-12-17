@@ -97,8 +97,21 @@ async function mobileCheck(host: HTMLElement, url: string, expectedName: string)
     checks.push(min >= 16 ? { level: "ok", message: `本文の最小文字サイズ ${min}px（16px以上）` } : { level: "warn", message: `16px未満の文字があります（最小 ${min}px）` });
     const small = Array.from(doc.querySelectorAll<HTMLElement>("main .btn")).filter((b) => b.offsetParent !== null && b.getBoundingClientRect().height < 44);
     checks.push(small.length ? { level: "warn", message: `押しにくい小さなボタンが ${small.length}個あります（高さ44px未満）` } : { level: "ok", message: "ボタンはすべて押しやすい大きさ（高さ44px以上）" });
-    const money = (doc.querySelector("main")?.textContent ?? "").match(/\d{1,3}(,\d{3})+円/g);
-    checks.push(money ? { level: "error", message: `金額が表示されています：${money.join("、")}` } : { level: "ok", message: "受講料などの金額は表示されていない" });
+    // 特集講座で価格を入力した欄と申込みボタン（[data-price-ok]）だけは、表示してよい金額として除外する
+    const mainClone = doc.querySelector("main")?.cloneNode(true) as HTMLElement | undefined;
+    const priceBoxes = mainClone ? mainClone.querySelectorAll("[data-price-ok]") : [];
+    priceBoxes.forEach((el) => el.remove());
+    const money = (mainClone?.textContent ?? "").match(/\d{1,3}(,\d{3})+円/g);
+    checks.push(
+      money
+        ? { level: "error", message: `金額が表示されています：${money.join("、")}` }
+        : {
+            level: "ok",
+            message: priceBoxes.length
+              ? "特集講座の価格欄のほかに、金額は表示されていない"
+              : "受講料などの金額は表示されていない",
+          },
+    );
   } catch (e) {
     checks.push({ level: "error", message: `スマホ表示テストを実行できませんでした：${(e as Error).message}` });
   } finally {

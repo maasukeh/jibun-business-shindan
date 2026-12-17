@@ -52,8 +52,9 @@ declare sid uuid; sid2 uuid; ok boolean; d jsonb; vid bigint; c int; iid uuid; c
 begin
   select id into vid from diagnosis_versions where status = 'published';
   if vid is null then raise exception 'FAIL: seed version missing'; end if;
-  select count(*) into c from courses; if c <> 7 then raise exception 'FAIL: courses seed %', c; end if;
-  if exists (select 1 from courses where detail_url is not null or apply_url is not null or line_url is not null) then
+  select count(*) into c from courses; if c <> 8 then raise exception 'FAIL: courses seed %', c; end if; -- 初期7講座＋特集講座（0006）
+  select count(*) into c from courses where name = 'AI×まーちゃん式 10万円商品作成講座' and recommend_stages = '{2}' and sale_price_text = '39,800円' and apply_url like 'https://docs.google.com/forms/%'; if c <> 1 then raise exception 'FAIL: featured course'; end if;
+  if exists (select 1 from courses where name <> 'AI×まーちゃん式 10万円商品作成講座' and (detail_url is not null or apply_url is not null or line_url is not null)) then
     raise exception 'FAIL: seed must not contain URLs';
   end if;
 

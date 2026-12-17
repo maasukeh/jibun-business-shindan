@@ -179,6 +179,19 @@ test("計測付きリダイレクト：URL未登録ならトップへ、登録�
   sql("update app_settings set line_url = null where id = 1");
 });
 
+test("特集講座（10万円商品作成講座）の申込みボタンはGoogleフォームへ遷移し、Squareへ直接は遷移しない", async () => {
+  const sid = sql("select id from diagnosis_sessions order by created_at desc limit 1");
+  const cid = sql("select id from courses where name = 'AI×まーちゃん式 10万円商品作成講座'");
+  const r = await redirect(new Request(`https://shindan.example.jp/r/course_apply/${cid}?s=${sid}`, { headers: H() }), {
+    params: Promise.resolve({ kind: "course_apply", id: cid }),
+  });
+  assert.equal(r.status, 302);
+  const loc = r.headers.get("location")!;
+  assert.equal(loc, "https://docs.google.com/forms/d/e/1FAIpQLSd6I7nAINl0NB1VeipsYN7U8RCZxB61rSy5v8zsfoLtttPDUg/viewform?usp=publish-editor");
+  assert.ok(!loc.includes("square"));
+  assert.equal(sql(`select count(*) from tracking_events where target_type = 'course_apply' and target_id = ${lit(cid)}`), "1");
+});
+
 test("送信回数制限：同一IPからの短時間の大量開始は 429", async () => {
   sql("delete from rate_limits");
   let last = 0;

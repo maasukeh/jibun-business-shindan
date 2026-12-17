@@ -61,6 +61,16 @@ export function sanitizeCourse(input: Record<string, unknown>): Result<Record<st
     links_to_instructors: bool(input.links_to_instructors),
     is_published: bool(input.is_published),
     sort_order: int(e, "表示順", input.sort_order ?? 100, 0, 9999) ?? 100,
+    image_url: url(e, "案内画像URL", input.image_url),
+    next_step_title: text(e, "次のステップの見出し", input.next_step_title, 100),
+    next_step_text: text(e, "次のステップの文章", input.next_step_text, 2000),
+    catch_copy: text(e, "キャッチコピー", input.catch_copy, 200),
+    start_label: text(e, "開始時期", input.start_label, 100),
+    learnings: text(e, "講座で学べること", input.learnings, 2000),
+    regular_price_text: text(e, "通常価格", input.regular_price_text, 50),
+    sale_price_label: text(e, "特別価格の名前", input.sale_price_label, 50),
+    sale_price_text: text(e, "特別価格", input.sale_price_text, 50),
+    apply_label: text(e, "申込みボタンの文字", input.apply_label, 60),
     updated_at: new Date().toISOString(),
   };
   return e.length ? { ok: false, errors: e } : { ok: true, data };
