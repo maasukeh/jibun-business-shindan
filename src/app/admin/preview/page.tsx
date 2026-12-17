@@ -16,6 +16,7 @@ export default async function PreviewPage({ searchParams }: { searchParams: Prom
   const base = sp.a ? decodeAnswers(sp.a) : sample.answers;
   const { answers } = fitAnswers(loaded.config, base);
   return (
+    <div className="page theme-pastel">
     <main className="container">
       <PreviewResult
         config={loaded.config}
@@ -25,5 +26,6 @@ export default async function PreviewPage({ searchParams }: { searchParams: Prom
         label={`${sp.a ? "指定した回答" : sample.title}／診断設定：${loaded.label}`}
       />
     </main>
+    </div>
   );
 }
